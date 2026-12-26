@@ -8,7 +8,7 @@
 
 ## 0.1.0
 
-First unpublished release.
+First release.
 
 - Added a browser demo built directly against the strict package API, with
   website sources included in the package archive and deployment through
