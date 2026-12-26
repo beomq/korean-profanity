@@ -111,7 +111,7 @@ archive change.
 
 ```sh
 rm -rf build/compiler build/website
-mkdir -p build/compiler build/website
+mkdir -p build/compiler build/website/brand
 fvm dart compile js -O4 website/main.dart -o build/compiler/main.dart.js
 install -m 0644 \
   website/index.html \
@@ -119,13 +119,25 @@ install -m 0644 \
   website/components.css \
   website/responsive.css \
   build/website/
+install -m 0644 website/brand/* build/website/brand/
 install -m 0644 build/compiler/main.dart.js build/website/main.dart.js
 rm -rf build/compiler
-test -s build/website/index.html
-test -s build/website/style.css
-test -s build/website/components.css
-test -s build/website/responsive.css
-test -s build/website/main.dart.js
+expected="$(printf '%s\n' \
+  brand/apple-touch-icon.png \
+  brand/favicon.ico \
+  brand/favicon.png \
+  brand/favicon.svg \
+  brand/logo-dark.svg \
+  brand/logo-light.svg \
+  components.css \
+  index.html \
+  main.dart.js \
+  responsive.css \
+  style.css)"
+actual="$(cd build/website && find * -type f | LC_ALL=C sort)"
+test "$actual" = "$expected"
+test -z "$(find build/website -mindepth 1 ! -type f ! -path build/website/brand -print -quit)"
+test -z "$(find build/website -type f -empty -print -quit)"
 test -z "$(find build/website -type f \
   \( -name '*.map' -o -name '*.deps' -o -name '*.dart.js.*' \) \
   -print -quit)"

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="korean_profanity">
+  <style>
+    .frame { fill: #0B0B0B; }
+    @media (prefers-color-scheme: dark) {
+      .frame { fill: #FFFFFF; }
+    }
+  </style>
+  <path fill="#D9232B" d="M32 16H208A32 32 0 0 1 240 48V160A32 32 0 0 1 208 192H32A32 32 0 0 1 0 160V48A32 32 0 0 1 32 16ZM48 190H112L48 248Z"/>
+  <path fill="#FFFFFF" d="M48 48H64V64H96V96H48Z M192 48H176V64H144V96H192Z"/>
+  <path fill="#0B0B0B" d="M48 112H192V144H48Z"/>
+</svg>

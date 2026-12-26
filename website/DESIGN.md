@@ -52,6 +52,10 @@ The container is 1160px with fluid gutters. Desktop uses a 12-column grid; the h
 
 ## 5. Components
 
+### Masthead
+- Structure: brand mark from `website/brand/`, package name, and the short note `한국어 욕설 필터` beside it, so the angry face is read as a filter.
+- The mark is 32px in the header. Its red is part of the mark, not a signal.
+
 ### Action control
 - Structure: semantic `a` or `button`, text label, optional inline SVG.
 - Variants: ink primary, ruled secondary, signal submit.

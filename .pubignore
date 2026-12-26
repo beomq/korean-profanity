@@ -12,6 +12,7 @@ website/*.wasm
 website/*.wasm.*
 website/*.map
 website/*.deps
+website/brand/
 website/screenshots/
 website/screenshot*
 website/*.png
