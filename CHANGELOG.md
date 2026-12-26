@@ -3,6 +3,8 @@
 - Fixed missed matches when a Hangul syllable and its conjoining final are
   encoded separately. Masking now covers both source characters and keeps
   the original UTF-16 offsets.
+- Reduced repeated scanning on long inputs with many allowlist or literal
+  matches, without changing which occurrences are filtered.
 
 ## 0.1.0
 

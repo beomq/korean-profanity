@@ -1,3 +1,5 @@
+<img src="https://raw.githubusercontent.com/beomq/korean-profanity/main/logo.png" alt="korean-profanity logo" width="96">
+
 # korean-profanity
 
 `korean_profanity` is a small, synchronous Korean profanity filter for Dart and
