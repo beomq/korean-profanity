@@ -84,15 +84,17 @@ void _validateEntry(DictionaryEntry entry, Set<String> sourceIds) {
       !_hasSupportedScript(entry.canonical)) {
     throw ValidationException('row ${entry.row}: unsupported script');
   }
-  if (entry.sourceId.startsWith('tanat_') && entry.tier == 'strict') {
+  // Only the original two core sources are reviewed for general strict use.
+  const coreSources = {'xim_regex', 'ldnoobw_ko'};
+  if (entry.tier == 'strict' && !coreSources.contains(entry.sourceId)) {
     if (!projectContractStrictPatterns.contains(entry.pattern)) {
       throw ValidationException(
-        'row ${entry.row}: Tanat-only entries default to lenient',
+        'row ${entry.row}: secondary sources default to lenient',
       );
     }
     if (entry.note != 'project_contract') {
       throw ValidationException(
-        'row ${entry.row}: strict Tanat exception requires note project_contract',
+        'row ${entry.row}: strict secondary exception requires note project_contract',
       );
     }
   }

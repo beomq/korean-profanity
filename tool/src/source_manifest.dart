@@ -31,6 +31,15 @@ SourceManifest parseSources(String text) {
     if (!RegExp(r'^[0-9a-f]{64}$').hasMatch(source['sha256']!)) {
       throw ValidationException('sources row $currentRow: invalid sha256');
     }
+    const reviewedLicenses = {
+      'MIT',
+      'CC-BY-4.0',
+      'CC-BY-SA-2.0-KR',
+      'Apache-2.0',
+    };
+    if (!reviewedLicenses.contains(source['license'])) {
+      throw ValidationException('sources row $currentRow: unreviewed license');
+    }
     sources[id] = Map<String, String>.unmodifiable(source);
   }
 

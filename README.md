@@ -213,7 +213,7 @@ Choseong search is opt-in because matching initials can create more false
 positives.
 
 `dictionaryVersion` identifies the generated data used by the package. This
-release reports `b9a61fbaac59`.
+release reports `259b0e83cc7e`.
 
 ## Privacy, size, and performance
 
@@ -221,7 +221,8 @@ Detection and masking are offline and synchronous. Input is not sent anywhere
 by this package. Keep in mind that logging a match or passing masked text to
 your own network code is still application behavior that you control.
 
-Measured release evidence for this version:
+Historical measurements for the original 0.1.0 build (before the logo and
+updated data notices):
 
 * Clean package archive: 30-32 KB.
 * Strict AOT delta for a consumer that uses detection and `findAll` only:
@@ -248,7 +249,7 @@ Use source and behavior, not package names alone, when comparing filters.
 
 | Package | Source facts verified for this release | Fair reading |
 | --- | --- | --- |
-| `korean_profanity` | The API and tests in this repository verify typed matches, UTF-16 source ranges, all overlaps, masking, tiers, an allowlist, and immutable customization. Some dictionary input licenses remain unknown. | Choose it when those verified contracts fit your policy, after reviewing the data notices. |
+| `korean_profanity` | The API and tests in this repository verify typed matches, UTF-16 source ranges, all overlaps, masking, tiers, an allowlist, and immutable customization. Dictionary entries carry source-specific licenses. | Choose it when those verified contracts fit your policy, after reviewing the data notices. |
 | Xim-ya `korean_profanity_filter` | The pinned source at commit `9952105318d1644a2ccf294e875d8b5d62b2bbaa` is MIT-licensed and supplied reviewed regex roots used by this package. | Check its current source when you want its regex-oriented design. This release evidence does not claim parity for metadata, masking, tiers, or offsets. |
 | `safe_text` | No pinned `safe_text` source is part of this release provenance or verification record. | No dictionary, API, maintenance, license, size, or runtime comparison is claimed. Verify its current source and notices before choosing it. |
 
@@ -267,12 +268,10 @@ correction, or morphological analysis. Emoji remains a boundary. Gap handling
 is deliberately bounded. Lenient and choseong modes trade fewer misses for
 more false positives.
 
-The package code is MIT-licensed. Some reviewed dictionary inputs from
-Tanat05/korean-profanity-resources have no stated license or original
-provenance. Redistribution of entries derived from those files is an
-owner/legal risk. Read [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) and the
-pinned source records before release or redistribution. The notices do not
-grant permission or claim Riot Games authorship.
+The package code is MIT-licensed. Dictionary entries retain their source
+licenses. See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for attribution,
+changes and redistribution terms, including the share-alike terms for the
+three National Institute of Korean Language headwords.
 
 ## Run the command-line example
 
@@ -302,7 +301,7 @@ void main() {
 `addedWords`, `removedWords`, `ignoreWords`로 인스턴스별 설정을 만들 수
 있습니다. `씨1발`, `씨 11 발`은 감지하지만 이모지가 경계인 `시😀발`은
 감지하지 않습니다. 오탐과 미탐 가능성이 있으므로 서비스 정책에 맞게
-검토하고, 배포 전 데이터 출처와 미확인 라이선스 위험을
+검토하고, 배포 전 데이터별 출처와 재배포 조건을
 `THIRD_PARTY_NOTICES.md`에서 확인하세요.
 
 Issues: <https://github.com/beomq/korean-profanity/issues>

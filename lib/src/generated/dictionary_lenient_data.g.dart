@@ -16,10 +16,14 @@ const Map<String, String> generatedLenientSubstringWords = <String, String>{
 };
 
 const Map<String, int> generatedSourceCounts = <String, int>{
+  "doublem_words": 4,
+  "ldnoobw_en": 2,
   "ldnoobw_ko": 3,
-  "tanat_lol_2020": 4,
-  "tanat_slang": 7,
-  "xim_regex": 7,
+  "okt_spam": 1,
+  "stdict_196682": 1,
+  "stdict_31273": 1,
+  "stdict_448126": 1,
+  "xim_regex": 8,
 };
 
 const Map<String, int> generatedTierCounts = <String, int>{

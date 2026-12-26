@@ -111,6 +111,8 @@ void main() {
           reason: 'pub publish --dry-run must succeed.\n$output',
         );
         final archiveMembers = _archiveMembers(output);
+        expect(archiveMembers, contains('THIRD_PARTY_NOTICES.md'));
+        expect(archiveMembers, contains('LICENSE-Open-Korean-Text.txt'));
         expect(archiveMembers, contains('website'));
         for (final source in const [
           'DESIGN.md',

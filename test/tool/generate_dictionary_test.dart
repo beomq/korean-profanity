@@ -22,9 +22,9 @@ void main() {
     final result = await _runGenerator(
       fixture,
       dictionary: '\uFEFFpattern,canonical,tier,match_mode,source_id,note\r\n'
-          '씨발,씨발,strict,substring,licensed,core\r\n'
-          '개새끼,개새끼,strict,substring,licensed,core\r\n'
-          '시간,시간,allow,substring,licensed,ordinary word\r\n',
+          '씨발,씨발,strict,substring,ldnoobw_ko,core\r\n'
+          '개새끼,개새끼,strict,substring,ldnoobw_ko,core\r\n'
+          '시간,시간,allow,substring,ldnoobw_ko,ordinary word\r\n',
     );
 
     expect(result.exitCode, 0, reason: result.stderr as String);
@@ -68,7 +68,7 @@ void main() {
       () async {
     final result = await _runGenerator(
       fixture,
-      dictionary: '$_header"시발"junk,시발,strict,substring,licensed,bad quote\n',
+      dictionary: '$_header"시발"junk,시발,strict,substring,ldnoobw_ko,bad quote\n',
     );
     expect(result.exitCode, isNot(0));
     expect(result.stderr, contains('row 2: invalid quote placement'));
@@ -77,7 +77,7 @@ void main() {
   test('rejects unterminated quoted fields', () async {
     final result = await _runGenerator(
       fixture,
-      dictionary: '$_header"시발,시발,strict,substring,licensed,unterminated\n',
+      dictionary: '$_header"시발,시발,strict,substring,ldnoobw_ko,unterminated\n',
     );
     expect(result.exitCode, isNot(0));
     expect(result.stderr, contains('row 2: unterminated CSV quote'));
@@ -87,7 +87,7 @@ void main() {
     final result = await _runGenerator(
       fixture,
       dictionary: '$_validDictionary'
-          '시발,시발,strict,substring,licensed,duplicate\n',
+          '시발,시발,strict,substring,ldnoobw_ko,duplicate\n',
     );
     expect(result.exitCode, isNot(0));
     expect(result.stderr, contains('row 3: duplicate pattern'));
@@ -97,7 +97,7 @@ void main() {
       () async {
     final result = await _runGenerator(
       fixture,
-      dictionary: '$_header人民,人民,lenient,substring,licensed,bad script\n',
+      dictionary: '$_header人民,人民,lenient,substring,ldnoobw_ko,bad script\n',
     );
     expect(result.exitCode, isNot(0));
     expect(result.stderr, contains('row 2: unsupported script'));
@@ -119,33 +119,45 @@ void main() {
     for (final entry in <({String row, String diagnostic})>[
       (row: '\n', diagnostic: 'blank row'),
       (
-        row: '시발,시발,severe,substring,licensed,bad tier\n',
+        row: '시발,시발,severe,substring,ldnoobw_ko,bad tier\n',
         diagnostic: 'invalid tier',
       ),
       (
-        row: '시발,시발,strict,regex,licensed,bad mode\n',
+        row: '시발,시발,strict,regex,ldnoobw_ko,bad mode\n',
         diagnostic: 'invalid match_mode',
       ),
     ]) {
       final result = await _runGenerator(
         fixture,
         dictionary:
-            '$_header${entry.row}씨발,씨발,strict,substring,licensed,tail\n',
+            '$_header${entry.row}씨발,씨발,strict,substring,ldnoobw_ko,tail\n',
       );
       expect(result.exitCode, isNot(0));
       expect(result.stderr, contains('row 2: ${entry.diagnostic}'));
     }
   });
 
-  test('rejects unauthorized Tanat strict exceptions', () async {
+  test('rejects undeclared licensing even for opt-in entries', () async {
+    final result = await _runGenerator(
+      fixture,
+      dictionary: '$_header기타,기타,lenient,substring,secondary,reviewed\n',
+      sources: _sources.replaceFirst('license: Apache-2.0', 'license: UNKNOWN'),
+    );
+    expect(result.exitCode, isNot(0));
+    expect(result.stderr, contains('unreviewed license'));
+    expect(Directory('${fixture.path}/generated').existsSync(), isFalse);
+  });
+
+  test('rejects unauthorized strict exceptions from secondary sources',
+      () async {
     for (final entry in <({String row, String diagnostic})>[
       (
-        row: '기타,기타,strict,substring,tanat_fixture,project_contract\n',
-        diagnostic: 'Tanat-only entries default to lenient',
+        row: '기타,기타,strict,substring,secondary,project_contract\n',
+        diagnostic: 'secondary sources default to lenient',
       ),
       (
-        row: '수간,수간,strict,substring,tanat_fixture,reviewed\n',
-        diagnostic: 'strict Tanat exception requires note project_contract',
+        row: '수간,수간,strict,substring,secondary,reviewed\n',
+        diagnostic: 'strict secondary exception requires note project_contract',
       ),
     ]) {
       final result = await _runGenerator(
@@ -161,7 +173,7 @@ void main() {
     final result = await _runGenerator(
       fixture,
       dictionary: '$_validDictionary'
-          '시발,시발,lenient,substring,licensed,conflict\n',
+          '시발,시발,lenient,substring,ldnoobw_ko,conflict\n',
     );
     expect(result.exitCode, isNot(0));
     expect(result.stderr, contains('row 3: cross-tier collision'));
@@ -180,14 +192,16 @@ void main() {
     expect(output.readAsStringSync(), '// stale\n');
   });
 
-  test('only six Tanat strict rows use the project contract exception', () {
+  test('only six secondary strict rows use the project contract exception', () {
     final rows = File('data/dictionary.csv')
         .readAsLinesSync()
         .skip(1)
         .map((line) => line.split(','))
-        .where(
-            (fields) => fields[2] == 'strict' && fields[4].startsWith('tanat'))
+        .where((fields) =>
+            fields[2] == 'strict' &&
+            !{'xim_regex', 'ldnoobw_ko'}.contains(fields[4]))
         .toList();
+    expect(rows, hasLength(6));
     expect(
       rows.map((fields) => fields[0]).toSet(),
       <String>{'수간', '10새끼', '18넘', '10jil', 'fuck', 'ass'},
