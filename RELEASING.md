@@ -1,6 +1,6 @@
 # Releasing
 
-This checklist prepares `korean_profanity` 0.1.0 for release. Run every command
+This checklist prepares `korean_profanity` 0.1.1 for release. Run every command
 from the package root. Commands through the dry run are local checks and do not
 write to GitHub or pub.dev.
 
@@ -8,8 +8,8 @@ write to GitHub or pub.dev.
 
 ```sh
 test "$(grep -c '^name: korean_profanity$' pubspec.yaml)" -eq 1
-test "$(grep -c '^version: 0.1.0$' pubspec.yaml)" -eq 1
-test "$(grep -c '^## 0.1.0$' CHANGELOG.md)" -eq 1
+test "$(grep -c '^version: 0.1.1$' pubspec.yaml)" -eq 1
+test "$(grep -c '^## 0.1.1$' CHANGELOG.md)" -eq 1
 test -f LICENSE
 test -f THIRD_PARTY_NOTICES.md
 test -f LICENSE-Open-Korean-Text.txt
@@ -161,10 +161,10 @@ gates or add publishing credentials to this repository.
 2. Separately approve any commit and push to `main`; this push triggers the
    Pages deployment.
 3. Verify the Pages workflow and live demo, then separately approve creation
-   and push of tag `v0.1.0`.
+   and push of tag `v0.1.1`.
 4. Rerun this entire checklist from that tag, separately approve publication,
    then run interactive `fvm dart pub publish` without `--force`.
-5. Verify pub.dev shows `korean_profanity` 0.1.0 before separately approving a
+5. Verify pub.dev shows `korean_profanity` 0.1.1 before separately approving a
    GitHub Release.
 
 This checklist intentionally performs none of the external actions above.
