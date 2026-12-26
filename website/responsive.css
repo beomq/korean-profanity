@@ -1,7 +1,10 @@
 @media (max-width: 56.25rem) {
   .header-inner { grid-template-columns: 1fr auto; }
   .header-mark { display: none; }
-  .hero, .install-inner, .section-heading, .demo-layout, .proof-layout, .responsibility-inner { grid-template-columns: 1fr; }
+  .hero, .install-inner, .section-heading, .demo-layout, .proof-layout, .responsibility-inner { grid-template-columns: minmax(0, 1fr); }
+  h1, h2, .docket-stamp, code { overflow-wrap: anywhere; }
+  .code-specimen { min-inline-size: 0; }
+  .code-specimen figcaption { flex-wrap: wrap; }
   .hero { min-block-size: auto; }
   .hero-copy { padding-block: var(--space-20); padding-inline-end: 0; }
   .hero-docket { min-block-size: 34rem; border-block-start: var(--rule); }

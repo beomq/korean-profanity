@@ -1,6 +1,15 @@
+## 0.1.1
+
+- Fixed missed matches when a Hangul syllable and its conjoining final are
+  encoded separately. Masking now covers both source characters and keeps
+  the original UTF-16 offsets.
+- Reduced repeated scanning on long inputs with many allowlist or literal
+  matches, without changing which occurrences are filtered.
+- Replaced the sources for 11 dictionary entries without changing matches.
+
 ## 0.1.0
 
-First unpublished release.
+First release.
 
 - Added a browser demo built directly against the strict package API, with
   website sources included in the package archive and deployment through

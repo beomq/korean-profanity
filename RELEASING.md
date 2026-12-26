@@ -1,15 +1,15 @@
 # Releasing
 
-This checklist prepares `korean_profanity` 0.1.0 for release. Run every command
-from the package root. Commands through the dry run are local checks and do not
-write to GitHub or pub.dev.
+This checklist prepares the `korean_profanity` version in `pubspec.yaml` for
+release. Run every command from the package root. Commands through the dry run
+are local checks and do not write to GitHub or pub.dev.
 
 ## 1. Review identity and data rights
 
 ```sh
 test "$(grep -c '^name: korean_profanity$' pubspec.yaml)" -eq 1
-test "$(grep -c '^version: 0.1.0$' pubspec.yaml)" -eq 1
-test "$(grep -c '^## 0.1.0$' CHANGELOG.md)" -eq 1
+version="$(sed -n 's/^version: //p' pubspec.yaml)"
+test "$(grep -m 1 '^## ' CHANGELOG.md)" = "## $version"
 test -f LICENSE
 test -f THIRD_PARTY_NOTICES.md
 test -f LICENSE-Open-Korean-Text.txt
@@ -153,18 +153,26 @@ creates an external Pages write and is not authorized by these local checks.
 
 Stop here unless the maintainer separately authorizes each exact external
 write. Passing local checks does not authorize repository creation, issue
-posting, commits, pushes, tags, releases, or publication. Never automate these
-gates or add publishing credentials to this repository.
+posting, commits, pushes, tags, releases, or publication. Never add publishing
+credentials to this repository: the publish workflow uses a short-lived GitHub
+OIDC token.
+
+Before the first automated release, enable automated publishing from GitHub
+Actions in [pub.dev Admin](https://pub.dev/packages/korean_profanity/admin) for
+`beomq/korean-profanity` with the tag pattern `v{{version}}`.
 
 1. Create or verify `https://github.com/beomq/korean-profanity` and review the
    exact source commit.
 2. Separately approve any commit and push to `main`; this push triggers the
    Pages deployment.
-3. Verify the Pages workflow and live demo, then separately approve creation
-   and push of tag `v0.1.0`.
-4. Rerun this entire checklist from that tag, separately approve publication,
-   then run interactive `fvm dart pub publish` without `--force`.
-5. Verify pub.dev shows `korean_profanity` 0.1.0 before separately approving a
-   GitHub Release.
+3. Verify the Pages workflow and live demo, then separately approve the
+   release. The maintainer's release tool pushes tag `v<version>` on that `main`
+   commit; do not push one by hand. Pushing the tag publishes:
+   [Publish to pub.dev](.github/workflows/publish.yml) checks the tag against
+   `main` and `pubspec.yaml`, runs analysis, tests, and a dry run, then uploads.
+4. If the workflow fails, rerun its failed jobs. Do not move the tag or publish
+   by hand.
+5. Verify pub.dev shows the new `korean_profanity` version before separately
+   approving a GitHub Release.
 
 This checklist intentionally performs none of the external actions above.
