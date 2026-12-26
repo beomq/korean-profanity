@@ -103,6 +103,19 @@ void main() {
       expect(matcher.findAll('큰금칙').map((match) => match.word), ['금칙', '칙']);
     });
 
+    test('a single allow occurrence must cover the whole match', () {
+      final matcher = ProfanityMatcher(
+        dictionary: ProfanityDictionary(
+          strictWords: const ['나다', '마바', '가나다라'],
+          allowWords: const ['가나', '나다라', '라마', '바', '가나다'],
+        ),
+      );
+
+      final matches = matcher.findAll('😀가 나다라마바');
+
+      expect(matches.map((m) => m.text), ['가 나다라', '마바']);
+    });
+
     test('returns deterministic dense overlaps and supports reuse', () {
       final words = [for (var length = 1; length <= 32; length++) '가' * length];
       final matcher = ProfanityMatcher(

@@ -11,7 +11,7 @@ List<ProfanityMatch> evaluateMatches(
   PatternScanner? choseongScanner, {
   required bool choseongSearch,
 }) {
-  final allowed = _sourceRanges(allowScanner, normalized);
+  final allowed = _Coverage(_sourceRanges(allowScanner, normalized));
   final candidates = <_Candidate>[];
   _collect(candidates, scanner, normalized, allowed, choseong: false);
   if (choseongSearch) {
@@ -23,24 +23,51 @@ List<ProfanityMatch> evaluateMatches(
       choseong: true,
     );
   }
-  final literalRanges = [
+  final literalRanges = _Coverage([
     for (final candidate in candidates)
       if (candidate.mode == MatchMode.literal)
         (candidate.match.start, candidate.match.end),
-  ];
+  ]);
   final accepted = candidates
       .where(
         (candidate) =>
             candidate.mode == MatchMode.literal ||
-            !literalRanges.any(
-              (range) =>
-                  range.$1 <= candidate.match.start &&
-                  range.$2 >= candidate.match.end,
-            ),
+            !literalRanges.covers(candidate.match.start, candidate.match.end),
       )
       .map((candidate) => candidate.match)
       .toList();
   return List.unmodifiable(_deduplicateAndSort(accepted));
+}
+
+/// For each start, keep the furthest end of any single range starting at or
+/// before it. Merging overlapping ranges would hide partially covered hits.
+final class _Coverage {
+  _Coverage(this._ranges) {
+    if (_ranges.length < 2) return;
+    _ranges.sort((a, b) => a.$1.compareTo(b.$1));
+    for (var i = 1; i < _ranges.length; i++) {
+      final previousEnd = _ranges[i - 1].$2;
+      if (previousEnd > _ranges[i].$2) {
+        _ranges[i] = (_ranges[i].$1, previousEnd);
+      }
+    }
+  }
+
+  final List<(int, int)> _ranges;
+
+  bool covers(int start, int end) {
+    var low = 0;
+    var high = _ranges.length;
+    while (low < high) {
+      final mid = (low + high) ~/ 2;
+      if (_ranges[mid].$1 <= start) {
+        low = mid + 1;
+      } else {
+        high = mid;
+      }
+    }
+    return low > 0 && _ranges[low - 1].$2 >= end;
+  }
 }
 
 List<(int, int)> _sourceRanges(
@@ -61,7 +88,7 @@ void _collect(
   List<_Candidate> output,
   PatternScanner? scanner,
   NormalizedText normalized,
-  List<(int, int)> allowed, {
+  _Coverage allowed, {
   required bool choseong,
 }) {
   if (scanner == null) return;
@@ -74,9 +101,7 @@ void _collect(
       continue;
     }
     final span = normalized.sourceSpan(hit.start, hit.end, choseong: choseong);
-    if (allowed.any(
-      (range) => range.$1 <= span.start && range.$2 >= span.end,
-    )) {
+    if (allowed.covers(span.start, span.end)) {
       continue;
     }
     output.add(
