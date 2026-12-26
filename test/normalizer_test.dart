@@ -9,6 +9,10 @@ void main() {
       (name: 'precomposed Hangul', input: '시발', canonical: '시발'),
       (name: 'conjoining LV', input: '가', canonical: '가'),
       (name: 'conjoining LVT', input: '각', canonical: '각'),
+      (name: 'LV and final', input: '가\u11a8히\u11c2', canonical: '각힣'),
+      (name: 'LVT and final', input: '각\u11a8', canonical: '각\u11a8'),
+      (name: 'archaic final', input: '가\u11c3', canonical: '가\u11c3'),
+      (name: 'standalone compatibility initial', input: '가ㄱ', canonical: '가ㄱ'),
       (name: 'compatibility LV', input: 'ㄱㅏ', canonical: '가'),
       (name: 'compatibility LVT', input: 'ㄱㅏㄱ', canonical: '각'),
       (name: 'halfwidth LV', input: 'ﾡￂ', canonical: '가'),
@@ -51,6 +55,7 @@ void main() {
   group('UTF-16 source spans', () {
     final cases = <({String input, String canonical, List<(int, int)> spans})>[
       (input: '시발', canonical: '시발', spans: [(0, 1), (1, 2)]),
+      (input: '시바\u11af', canonical: '시발', spans: [(0, 1), (1, 3)]),
       (input: '시발', canonical: '시발', spans: [(0, 2), (2, 5)]),
       (input: 'ㅅㅣㅂㅏㄹ', canonical: '시발', spans: [(0, 2), (2, 5)]),
       (input: 'ﾵￜﾲￂﾩ', canonical: '시발', spans: [(0, 2), (2, 5)]),
