@@ -95,6 +95,7 @@ p { text-wrap: pretty; }
   align-items: center;
   gap: var(--space-8);
 }
+.masthead { display: flex; align-items: center; gap: var(--space-3); }
 .wordmark {
   min-block-size: 2.75rem;
   display: inline-flex;
@@ -103,7 +104,9 @@ p { text-wrap: pretty; }
   text-decoration: none;
   letter-spacing: -0.02em;
 }
+.wordmark img { margin-inline-end: var(--space-2); }
 .wordmark strong { font-weight: 760; }
+.wordmark-note { color: var(--color-muted); font-size: var(--type-small); font-weight: 650; white-space: nowrap; }
 nav { display: flex; flex-wrap: wrap; gap: var(--space-8); }
 nav a, .site-footer a {
   min-block-size: 2.75rem;
