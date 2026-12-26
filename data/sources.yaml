@@ -1,18 +1,4 @@
 sources:
-  - id: tanat_slang
-    repository: https://github.com/Tanat05/korean-profanity-resources
-    commit: f5e61ebe3a439ad16797b4bdcb255c1489a7d324
-    path: slang.csv
-    retrieved: 2026-09-03
-    license: UNKNOWN
-    sha256: 1db3fda7acb5cde67a1b928fb020995b1a5c5b12b9e71777c243e113344b8018
-  - id: tanat_lol_2020
-    repository: https://github.com/Tanat05/korean-profanity-resources
-    commit: f5e61ebe3a439ad16797b4bdcb255c1489a7d324
-    path: 리그오브레전드_필터링리스트_2020.txt
-    retrieved: 2026-09-03
-    license: UNKNOWN
-    sha256: 9e92eadf28b38e5f6a50f73f1ad64d184e31a0c55d5594a114eedbb3160201d5
   - id: xim_regex
     repository: https://github.com/Xim-ya/korean_profanity_filter
     commit: 9952105318d1644a2ccf294e875d8b5d62b2bbaa
@@ -27,3 +13,45 @@ sources:
     retrieved: 2026-09-03
     license: CC-BY-4.0
     sha256: 0dd4b74ffea6e3bb35d658e6d8262b53ee99281eaa48ecb515a2065bfcc7f69d
+  - id: ldnoobw_en
+    repository: https://github.com/LDNOOBW/List-of-Dirty-Naughty-Obscene-and-Otherwise-Bad-Words
+    commit: 5faf2ba42d7b1c0977169ec3611df25a3c08eb13
+    path: en
+    retrieved: 2026-12-26
+    license: CC-BY-4.0
+    sha256: af851ecef1d5f212caba17339b12ac39cc2fef7d78c74876f67237644fcee8bd
+  - id: doublem_words
+    repository: https://github.com/doublems/korean-bad-words
+    commit: 96d6ce489b64fcf258cd4c25b9a1b3a62b0f5558
+    path: korean-bad-words.md
+    retrieved: 2026-12-26
+    license: MIT
+    sha256: 49b49e022041c68f5daeadbc25bc61080cf6b2ba4bf69ae0f5b5dae468152ac2
+  - id: okt_spam
+    repository: https://github.com/open-korean-text/open-korean-text
+    commit: 74cc4ae7d3dab232747cd5ddb723e4b73c476e4f
+    path: src/main/resources/org/openkoreantext/processor/util/noun/spam.txt
+    retrieved: 2026-12-26
+    license: Apache-2.0
+    sha256: 2679d02e5a16f70d14fd9a98ed10bfec959525c15b50efcbc7297b47f1debc76
+  - id: stdict_31273
+    repository: https://github.com/spellcheck-ko/korean-dict-nikl
+    commit: 42c0d01889f34536e9cf94fe57f62bd2055b1bde
+    path: stdict/040000.xml
+    retrieved: 2026-12-26
+    license: CC-BY-SA-2.0-KR
+    sha256: 4c10417ca7a0da20876261b62ce630c97975730e9bdc5a9734522943a9667b0b
+  - id: stdict_196682
+    repository: https://github.com/spellcheck-ko/korean-dict-nikl
+    commit: 42c0d01889f34536e9cf94fe57f62bd2055b1bde
+    path: stdict/215000.xml
+    retrieved: 2026-12-26
+    license: CC-BY-SA-2.0-KR
+    sha256: 761ad1c435f6654b0436bf829100320b27d3966597e18f9a6f79224ad27ec2eb
+  - id: stdict_448126
+    repository: https://github.com/spellcheck-ko/korean-dict-nikl
+    commit: 42c0d01889f34536e9cf94fe57f62bd2055b1bde
+    path: stdict/225000.xml
+    retrieved: 2026-12-26
+    license: CC-BY-SA-2.0-KR
+    sha256: cff679a3573fca84cdfaf71b6b5184da17c41604cfd23d05a84ffd0f4f6fef45

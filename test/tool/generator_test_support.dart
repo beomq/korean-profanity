@@ -1,28 +1,29 @@
 part of 'generate_dictionary_test.dart';
 
 const _header = 'pattern,canonical,tier,match_mode,source_id,note\n';
-const _validDictionary = '$_header시발,시발,strict,substring,licensed,core\n';
+const _validDictionary = '$_header시발,시발,strict,substring,ldnoobw_ko,core\n';
 
 const _sources = '''sources:
-  - id: licensed
+  - id: ldnoobw_ko
     repository: https://example.invalid/repository
     commit: 0123456789abcdef0123456789abcdef01234567
     path: words.txt
     retrieved: 2026-09-03
-    license: MIT
+    license: CC-BY-4.0
     sha256: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
-  - id: tanat_fixture
-    repository: https://example.invalid/tanat
+  - id: secondary
+    repository: https://example.invalid/secondary
     commit: 0123456789abcdef0123456789abcdef01234567
     path: words.txt
     retrieved: 2026-09-03
-    license: UNKNOWN
+    license: Apache-2.0
     sha256: bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
 ''';
 
 Future<ProcessResult> _runGenerator(
   Directory fixture, {
   String? dictionary,
+  String sources = _sources,
   bool check = false,
 }) {
   final dictionaryFile = File('${fixture.path}/dictionary.csv');
@@ -30,7 +31,7 @@ Future<ProcessResult> _runGenerator(
   if (dictionary != null || !dictionaryFile.existsSync()) {
     dictionaryFile.writeAsStringSync(dictionary ?? _validDictionary);
   }
-  sourcesFile.writeAsStringSync(_sources);
+  sourcesFile.writeAsStringSync(sources);
   return Process.run(
     Platform.resolvedExecutable,
     <String>[

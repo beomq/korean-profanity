@@ -5,6 +5,7 @@
   the original UTF-16 offsets.
 - Reduced repeated scanning on long inputs with many allowlist or literal
   matches, without changing which occurrences are filtered.
+- Replaced the sources for 11 dictionary entries without changing matches.
 
 ## 0.1.0
 
