@@ -1,3 +1,9 @@
+## 0.1.1
+
+- Fixed missed matches when a Hangul syllable and its conjoining final are
+  encoded separately. Masking now covers both source characters and keeps
+  the original UTF-16 offsets.
+
 ## 0.1.0
 
 First unpublished release.

@@ -1,6 +1,6 @@
 name: korean_profanity
 description: A lightweight, pure-Dart foundation for detecting Korean profanity.
-version: 0.1.0
+version: 0.1.1
 homepage: https://beomq.github.io/korean-profanity/
 repository: https://github.com/beomq/korean-profanity
 issue_tracker: https://github.com/beomq/korean-profanity/issues
