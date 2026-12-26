@@ -20,6 +20,25 @@ NormalizedText normalizeText(String text) {
   while (index < source.length) {
     final current = source[index];
     final value = _fold(current.value);
+    // An open syllable can still take a conjoining final. Keep both source
+    // scalars in the span so masking also covers the original final.
+    if (value >= _syllableBase &&
+        value <= _syllableEnd &&
+        (value - _syllableBase) % _trailingCount == 0 &&
+        index + 1 < source.length) {
+      final next = source[index + 1];
+      if (next.value >= 0x11a8 && next.value <= 0x11c2) {
+        composed.add(NormalizedScalar(
+          value + next.value - 0x11a7,
+          current.start,
+          next.end,
+          isHangulLike: true,
+        ));
+        index += 2;
+        continue;
+      }
+    }
+
     final leading = _leadingIndex(value);
     final vowel = index + 1 < source.length
         ? _vowelIndex(_fold(source[index + 1].value))

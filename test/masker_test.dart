@@ -7,6 +7,7 @@ void main() {
 
     expect(filter.mask('씨 11 발'), '******');
     expect(filter.mask('씨 11 발', maskCharacter: '😀'), '😀😀😀😀😀😀');
+    expect(filter.mask('😀씨 바\u11af!'), '😀****!');
   });
 
   test('merges overlapping and touching match ranges', () {
