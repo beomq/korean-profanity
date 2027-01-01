@@ -7,8 +7,28 @@ import 'package:test/test.dart';
 
 part 'generator_test_support.dart';
 
+late final String _fixtureGenerator;
+
 void main() {
   late Directory fixture;
+
+  // Keep a separate CLI process for each fixture, but compile its source once.
+  setUpAll(() async {
+    final build = await Directory.systemTemp.createTemp('dictionary_kernel_');
+    addTearDown(() => build.delete(recursive: true));
+    _fixtureGenerator = '${build.path}/generator.dill';
+    final result = await Process.run(
+      Platform.resolvedExecutable,
+      <String>[
+        'compile',
+        'kernel',
+        'tool/generate_dictionary.dart',
+        '-o',
+        _fixtureGenerator,
+      ],
+    );
+    expect(result.exitCode, 0, reason: '${result.stdout}\n${result.stderr}');
+  });
 
   setUp(() {
     fixture = Directory.systemTemp.createTempSync('korean_dictionary_test_');
