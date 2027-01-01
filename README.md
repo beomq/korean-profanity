@@ -168,7 +168,7 @@ import 'package:korean_profanity/korean_profanity_lenient.dart' as lenient;
 void main() {
   final custom = KoreanProfanityFilter(
     addedWords: const ['우리회사욕'],
-    removedWords: const ['시발'],
+    removedWords: const ['씨발'],
     ignoreWords: const ['시발점'],
   );
   final broad = lenient.KoreanProfanityFilter(
@@ -178,7 +178,8 @@ void main() {
   );
 
   print(custom.contains('우리회사욕')); // true
-  print(custom.contains('시발')); // false
+  print(custom.contains('씨발')); // false
+  print(custom.contains('시발')); // true
   print(custom.contains('시발점')); // false
   print(broad.contains('토토')); // true, lenient term
   print(broad.contains('수박')); // true, choseong match for ㅅㅂ
@@ -187,6 +188,30 @@ void main() {
 
 You can also supply a `ProfanityDictionary` with your own strict, lenient,
 allowlist, and choseong entries.
+
+### 6. Allow ordinary words without removing the shorter term
+
+Use `ignoreWords` for expressions that are safe in your app. For example,
+`수간호사` (head nurse) contains `수간`. Allowing the full title still lets
+the filter catch `수간` elsewhere in the same message.
+
+```dart
+import 'package:korean_profanity/korean_profanity.dart';
+
+void main() {
+  final filter = KoreanProfanityFilter(
+    ignoreWords: const ['수간호사', '새끼손가락', '새끼발가락', '새끼줄'],
+  );
+  print(filter.mask('김민수 간호사')); // 김민수 간호사
+  print(filter.mask('수간호사 수간')); // 수간호사 **
+  print(filter.mask('새끼손가락 새끼')); // 새끼손가락 **
+}
+```
+
+The same gap rules apply to allowed words. They protect `김민수 간호사`
+because `수 간호사` spans the name and title. They also let `수간 호사`,
+`새끼 손가락`, `새끼 발가락`, and `새끼 줄` through. Choose only the
+exceptions you want, including their spaced forms.
 
 ## Matching behavior
 
@@ -300,7 +325,11 @@ void main() {
 `findAll`은 겹치는 모든 결과와 원문 기준 UTF-16 범위를 반환합니다.
 `addedWords`, `removedWords`, `ignoreWords`로 인스턴스별 설정을 만들 수
 있습니다. `씨1발`, `씨 11 발`은 감지하지만 이모지가 경계인 `시😀발`은
-감지하지 않습니다. 오탐과 미탐 가능성이 있으므로 서비스 정책에 맞게
+감지하지 않습니다.
+
+예제 6처럼 `ignoreWords`에 `수간호사`를 넣으면 `김민수 간호사`의
+`수 간`도 가리지 않습니다. 공백을 무시하는 규칙이 허용어에도 적용되어
+`수간 호사`도 통과합니다. 오탐과 미탐 가능성이 있으므로 서비스 정책에 맞게
 검토하고, 배포 전 데이터별 출처와 재배포 조건을
 `THIRD_PARTY_NOTICES.md`에서 확인하세요.
 
