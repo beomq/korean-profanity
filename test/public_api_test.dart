@@ -33,6 +33,12 @@ void main() {
         () => filter.mask('text', maskCharacter: 'ab'),
         throwsArgumentError,
       );
+      for (final surrogate in ['\ud800', '\udbff', '\udc00', '\udfff']) {
+        expect(
+          () => filter.mask('시발', maskCharacter: surrogate),
+          throwsArgumentError,
+        );
+      }
       expect(filter.mask('시발', maskCharacter: '😀'), '😀😀');
     });
 

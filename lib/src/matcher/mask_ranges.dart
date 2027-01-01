@@ -5,7 +5,9 @@ String maskMatches(
   List<ProfanityMatch> matches, {
   String maskCharacter = '*',
 }) {
-  if (maskCharacter.runes.length != 1) {
+  // Dart exposes an unpaired surrogate as a rune, not a Unicode scalar.
+  final rune = maskCharacter.runes.singleOrNull;
+  if (rune == null || (rune >= 0xd800 && rune <= 0xdfff)) {
     throw ArgumentError.value(
       maskCharacter,
       'maskCharacter',
