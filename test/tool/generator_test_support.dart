@@ -35,8 +35,7 @@ Future<ProcessResult> _runGenerator(
   return Process.run(
     Platform.resolvedExecutable,
     <String>[
-      'run',
-      'tool/generate_dictionary.dart',
+      _fixtureGenerator,
       if (check) '--check',
       '--dictionary',
       dictionaryFile.path,
